@@ -8,7 +8,7 @@ The gooner theme for the [dsh](https://github.com/deepseek-ai/deepseek-harness) 
 
 - **Gooner theme** — the selectable `gooner` theme: hot-pink brand accents, pink-tinted text, and deep purple-wine surfaces over the dark base palette. Every dark alias token is overridden, so no surface falls back to the stock bluish dark palette.
 - **Waifu wallpaper** — the backdrop's bottom layer. Four sources, chosen in Settings → General:
-  - **Waifu roulette** (default) — a random SFW anime image from [waifu.pics](https://waifu.pics)'s safe-for-work endpoints (`waifu`, `neko`, `smug`, `blush`, `pat`), auto-rotated every 10 minutes and rerollable with the **Next waifu** button. Fetched at runtime; nothing is bundled.
+  - **Waifu roulette** (default) — a random SFW anime image, auto-rotated every 10 minutes and rerollable with the **Next waifu** button. Fetched at runtime through a provider chain — [dmoe.cc](https://www.dmoe.cc) random anime wallpapers, [Touhou](https://img.paulzzh.com) images, and [waifu.pics](https://waifu.pics)'s safe-for-work endpoints — each reachability-tested per roll, with the working provider remembered for the next roll; when every provider is unreachable (offline, blocked DNS) the roulette falls back to the Sakura gradient. Nothing is bundled.
   - **Sakura gradient** — a static pink/purple gradient (works offline; also the fallback under every source).
   - **Custom URL** — any image URL you paste (your own runtime choice; the browser just loads it as an `<img>`).
   - **Off** — no wallpaper; the gradient and particles still show.
@@ -55,7 +55,7 @@ None: the theme manages browser-side preferences and the backdrop is decorative 
 
 ## Content note
 
-Everything this package ships and fetches by default is safe-for-work: the roulette pulls only waifu.pics' SFW categories, and the bundled fallback is a CSS gradient. The Custom URL source loads whatever you point it at — that content is your own choice at runtime, never part of this repository.
+Everything this package ships and fetches by default is safe-for-work: the roulette pulls only SFW sources (dmoe.cc, img.paulzzh.com, waifu.pics' SFW categories), and the bundled fallback is a CSS gradient. The Custom URL source loads whatever you point it at — that content is your own choice at runtime, never part of this repository.
 
 ## Rebuilding the artifacts
 
