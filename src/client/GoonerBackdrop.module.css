@@ -1,0 +1,103 @@
+/* The backdrop entry fills the shell backdrop layer and stays click-through
+ * (it paints behind every column, so pointer handling stays with the app).
+ * Bottom to top: gradient → wallpaper image → particle canvas → veil. The
+ * streak caption floats above the veil; the grass takeover covers the entry. */
+
+.layer {
+  position: absolute;
+  inset: 0;
+  overflow: hidden;
+  pointer-events: none;
+}
+
+/* Static sakura-night gradient: the offline fallback under every source. */
+.gradient {
+  position: absolute;
+  inset: 0;
+  background:
+    radial-gradient(120% 90% at 15% 10%, rgba(255, 105, 180, 0.32), transparent 60%),
+    radial-gradient(130% 100% at 85% 90%, rgba(150, 80, 255, 0.3), transparent 55%),
+    linear-gradient(160deg, rgb(38, 12, 46) 0%, rgb(24, 8, 26) 55%, rgb(30, 10, 38) 100%);
+}
+
+/* Wallpaper image: covers the frame, keyed remount fades it in on each roll. */
+.image {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center 20%;
+  filter: brightness(0.9) saturate(1.15);
+  animation: goonerFadeIn 0.6s ease forwards;
+}
+
+@keyframes goonerFadeIn {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+
+.canvas {
+  position: absolute;
+  inset: 0;
+  display: block;
+  width: 100%;
+  height: 100%;
+}
+
+.veil {
+  position: absolute;
+  inset: 0;
+  background: rgba(28, 8, 40, 0.55);
+}
+
+/* Session goon-streak caption, bottom-right. */
+.streak {
+  position: absolute;
+  right: 16px;
+  bottom: 10px;
+  font-size: 12px;
+  line-height: 18px;
+  color: rgba(255, 190, 225, 0.8);
+  text-shadow: 0 1px 4px rgba(20, 6, 24, 0.6);
+}
+
+/* Touch-grass takeover: full-frame grass flash with a field of sprouts. */
+.grass {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: rgba(16, 88, 38, 0.94);
+  animation: goonerGrassIn 0.15s ease forwards;
+}
+
+@keyframes goonerGrassIn {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+
+.grassText {
+  font-size: clamp(28px, 6vw, 56px);
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  color: rgb(180, 255, 200);
+  text-shadow: 0 2px 12px rgba(0, 0, 0, 0.4);
+}
+
+.grassField {
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  height: 30%;
+  font-size: 42px;
+  letter-spacing: 18px;
+  text-align: center;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .image { animation: none; }
+  .grass { animation: none; }
+}
