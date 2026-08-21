@@ -19,13 +19,13 @@ The gooner theme for the [dsh](https://github.com/deepseek-ai/deepseek-harness) 
 ## Install
 
 ```sh
-dsh plugin --profile <name> add github:<you>/dsh-gooner-theme
+dsh plugin --profile <name> add github:zengrz/dsh-gooner-theme
 ```
 
 Pin a commit so a later push cannot silently change what runs:
 
 ```sh
-dsh plugin --profile <name> add github:<you>/dsh-gooner-theme#<sha>
+dsh plugin --profile <name> add github:zengrz/dsh-gooner-theme#<sha>
 ```
 
 No build permission (`allowBuilds`) is needed: the published entry points are committed, and the package has no `prepare` script.
