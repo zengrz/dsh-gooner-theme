@@ -2,6 +2,8 @@
 
 The gooner theme for the [dsh](https://github.com/deepseek-ai/deepseek-harness) web GUI as an installable plugin: the selectable `gooner` theme (pink-on-purple alias-token palette over the dark base), an ambient goon-cave backdrop (rotating waifu wallpaper + rising hearts/sparkles/weeb-chip particle field), and its General-settings rows (toggle + cave dimmer + touch grass, wallpaper source, UwU effects level). One package carries both roles: the `dsh.bundle` patch layer (`cordis.patch.yml` inserts the `ui-gooner-theme` browser roster row) and the `dsh.client` plugin itself (`lib/client.js`, prebuilt and committed — no build step runs at install time).
 
+![The Gooner theme's settings rows in the dsh web GUI](assets/screenshot.png)
+
 ## Features
 
 - **Gooner theme** — the selectable `gooner` theme: hot-pink brand accents, pink-tinted text, and deep purple-wine surfaces over the dark base palette. Every dark alias token is overridden, so no surface falls back to the stock bluish dark palette.
