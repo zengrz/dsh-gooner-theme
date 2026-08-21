@@ -153,7 +153,11 @@ export function apply(ctx: ClientContext): void {
   ctx.slots.inject('settings.general.item', () => ctx.slots.register({
     name: 'settings.general.item',
     id: 'gooner',
-    order: 21,
+    // Order 13 keeps the gooner rows flush under the matrix theme rows
+    // (11/12) so the theme cluster reads as one block instead of being
+    // split by later-registered General rows (e.g. the composer-enter row
+    // at order 20).
+    order: 13,
     store,
     locale: NS,
     inject: rowInject,
@@ -162,7 +166,7 @@ export function apply(ctx: ClientContext): void {
   ctx.slots.inject('settings.general.item', () => ctx.slots.register({
     name: 'settings.general.item',
     id: 'gooner-wallpaper',
-    order: 22,
+    order: 14,
     store,
     locale: NS,
     inject: wallpaperInject,
@@ -171,7 +175,7 @@ export function apply(ctx: ClientContext): void {
   ctx.slots.inject('settings.general.item', () => ctx.slots.register({
     name: 'settings.general.item',
     id: 'gooner-uwu-quality',
-    order: 23,
+    order: 15,
     store,
     locale: NS,
     inject: qualityInject,
